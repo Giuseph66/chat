@@ -1,50 +1,75 @@
-# Welcome to your Expo app 👋
+# ChatApp com Expo e WhatsApp Multi-Device (via Neurelix API)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Este é um aplicativo de chat que se conecta à API WhatsApp Multi-Device da Neurelix, permitindo gerenciar conversas e contatos. Ele oferece suporte a temas claro/escuro, visualização de mídia (imagens, vídeos, documentos, stickers) e um chatbot básico com Gemini API.
 
-## Get started
+## Funcionalidades
 
-1. Install dependencies
+- **Listagem de Conversas**: Exibe suas conversas recentes.
+- **Listagem de Contatos**: Filtra contatos e grupos, com busca por nome/número.
+- **Visualização de Chat**: Carrega histórico de mensagens com suporte a:
+  - Mensagens de texto
+  - Imagens (com visualizador de zoom)
+  - Vídeos (com player embutido)
+  - Documentos (com download e compartilhamento)
+  - Stickers
+  - Reações (emojis sobre as mensagens)
+- **Envio de Mensagens**: Envia mensagens de texto via API.
+- **Chatbot Inteligente**: Um chatbot básico que responde com base no histórico da conversa (via Google Gemini API).
+- **Temas Dinâmicos**: Suporte a modo claro e escuro, adaptando a UI automaticamente.
+- **Configuração de Instância**: Seleção e gerenciamento de instâncias da API Neurelix.
 
-   ```bash
-   npm install
-   ```
+## Instalação
 
-2. Start the app
+Para configurar e rodar o projeto localmente, siga os passos:
 
-   ```bash
-   npx expo start
-   ```
+1.  **Clone o repositório:**
+    ```bash
+    git clone <URL_DO_SEU_REPOSITORIO>
+    cd chat
+    ```
 
-In the output, you'll find options to open the app in a
+2.  **Instale as dependências:**
+    ```bash
+    npm install
+    npx expo install expo-av expo-file-system expo-sharing react-native-image-zoom-viewer
+    ```
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+3.  **Configuração da API Neurelix:**
+    Abra `lib/db.ts` e atualize `API_URL` com o IP do seu servidor Neurelix:
+    ```typescript
+    let API_URL = 'http://SEU_IP:2653/api'; // Substitua pelo IP do seu servidor
+    ```
+    Certifique-se também de que sua chave `apikey` esteja configurada corretamente onde for necessário (ex: `app/(tabs)/config.tsx`, `app/chat/[id].tsx`).
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+4.  **Configuração da Google Gemini API (para chatbot):**
+    No arquivo `app/chat/[id].tsx`, atualize `key_google` com sua chave de API do Google Gemini:
+    ```typescript
+    const key_google = 'SUA_CHAVE_API_GOOGLE_GEMINI'; // Substitua pela sua chave
+    ```
 
-## Get a fresh project
+5.  **Inicie o aplicativo:**
+    ```bash
+    npx expo start
+    ```
+    Isso abrirá o Metro Bundler no seu navegador. Você pode então rodar o app no seu emulador/simulador ou no Expo Go.
 
-When you're ready, run:
+## Estrutura do Projeto
 
-```bash
-npm run reset-project
-```
+- `app/`: Contém as telas principais do aplicativo, utilizando roteamento baseado em arquivos do Expo Router.
+  - `(tabs)/`: Telas da navegação por abas (Conversas, Contatos, Config).
+  - `chat/[id].tsx`: Tela de chat com o histórico de mensagens.
+  - `contact/[id].tsx`: Tela de perfil do contato.
+- `components/`: Componentes reutilizáveis para tipos de mensagem (ImageMessage, VideoMessage, DocumentMessage, StickerMessage, AudioPlayer).
+- `lib/db.ts`: Lógica de conexão com a API Neurelix (fetch de conversas, contatos, envio de mensagens).
+- `lib/useWebSocket.ts`: Hook para gerenciamento da conexão WebSocket.
+- `contexts/InstanceContext.tsx`: Contexto React para gerenciar a instância selecionada da API.
+- `constants/Colors.ts`: Definições de cores para o tema claro e escuro.
+- `types/expo-sharing.d.ts`: Declaração de tipo para o módulo `expo-sharing` (para evitar erros de TypeScript).
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Contribuição
 
-## Learn more
+Sinta-se à vontade para contribuir com melhorias, correções de bugs ou novas funcionalidades. Abra um *pull request* ou crie uma *issue* no repositório.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Licença
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Este projeto está licenciado sob a [MIT License](LICENSE). # chat
