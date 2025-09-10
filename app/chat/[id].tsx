@@ -61,7 +61,7 @@ export default function ChatScreen() {
   const [chatbot, setChatbot] = useState(false);
   const [scrollToBottom, setScrollToBottom] = useState(false);
   const { colors } = useTheme();
-  const key_google = 'AIzaSyD8AUUxeuO9Df465lJmy0oBvvg7rRtlenA';
+  const key_google = '';
   const { isConnected, subscribeToChat, unsubscribeFromChat, onMessage } = useWebSocket('ws://gerencia-whatts.neurelix.com.br');
   const inputRef = useRef<TextInput>(null);
   const [instanceId, setInstanceId] = useState('');
@@ -79,7 +79,7 @@ export default function ChatScreen() {
   const ADK_SERVER_URL = 'http://localhost:8080/api';
   const APP_NAME = 'multi_tool_agent';
   const USER_ID = 'jesuseateu';
-  const ELEVEN_API_KEY = 'sk_6ff0f4d49f4b6fa2455e748531ad058a384b56c2f333efda';
+  const ELEVEN_API_KEY = '';
   const ELEVEN_VOICES_URL = 'https://api.elevenlabs.io/v1/voices';
   const ELEVEN_TTS_URL = (voiceId: string) => `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`;
   const [elevenVoiceId, setElevenVoiceId] = useState<string | null>(null);
